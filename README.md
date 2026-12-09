@@ -40,9 +40,9 @@ O Modo Alívio **nunca** mexe em Logic, MainStage, GarageBand, REAPER, Waves, IK
 
 ## Instalar
 
-### Baixando o app pronto
-1. Baixe `MacLimpeza.zip` na página **Releases** do repositório.
-2. Descompacte e arraste **Mac Limpeza** para **Aplicativos**.
+### Com o instalador (recomendado)
+1. Baixe `MacLimpeza.dmg` na página **Releases** do repositório.
+2. Abra o arquivo e arraste **Mac Limpeza** para a pasta **Aplicativos** na mesma janela.
 3. Na primeira vez, clique com o botão direito no app → **Abrir** → **Abrir**. O app não é assinado pela Apple, então o macOS pede essa confirmação uma vez.
 4. Se aparecer, permita as notificações e, ao esvaziar o Lixo pela primeira vez, permita controlar o Finder.
 
@@ -56,12 +56,20 @@ cd nativo
 
 O app é instalado em `/Applications/Mac Limpeza.app`. Para só gerar o app e o `.zip` em `nativo/build/`, use `./compilar.sh --sem-instalar`.
 
+Para gerar o instalador `nativo/build/MacLimpeza.dmg`, rode depois:
+
+```bash
+./criar-instalador.sh
+```
+
 ## Estrutura
 
 ```
 limpeza.py                 motor da análise do disco (Python 3 do macOS); vai dentro do app
 nativo/MacLimpeza.swift    o app (SwiftUI, MenuBarExtra)
 nativo/compilar.sh         compila, assina (ad-hoc), gera o .zip e instala
+nativo/criar-instalador.sh gera o instalador .dmg (janela de arrastar para Aplicativos)
+nativo/instalador/         fundo da janela do instalador e o script que o desenha
 nativo/icone/              ícone e o script que o desenha
 ```
 
