@@ -1,0 +1,7 @@
+.DS_Store
+nativo/build/
+__pycache__/
+*.pyc
+relatorio.json
+relatorio.html
+monitor.log
