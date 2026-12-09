@@ -86,3 +86,7 @@ python3 limpeza.py instalar-agendamento
 ```
 
 O segundo comando liga um aviso diário às 10h (disco, memória e tempo ligado).
+
+## Licença
+
+MIT. Veja [LICENSE](LICENSE).
