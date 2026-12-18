@@ -47,7 +47,7 @@ O Modo Alívio **nunca** mexe em Logic, MainStage, GarageBand, REAPER, Waves, IK
 4. Se aparecer, permita as notificações e, ao esvaziar o Lixo pela primeira vez, permita controlar o Finder.
 
 ### Compilando
-Precisa das ferramentas de linha de comando do Xcode (`xcode-select --install`) e do macOS 13 ou mais novo.
+O app é universal (Intel e Apple Silicon). Precisa das ferramentas de linha de comando do Xcode (`xcode-select --install`) e do macOS 13 ou mais novo.
 
 ```bash
 cd nativo

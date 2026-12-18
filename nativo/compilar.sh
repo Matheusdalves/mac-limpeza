@@ -4,15 +4,22 @@
 #   ./compilar.sh --sem-instalar   só compila (build/Mac Limpeza.app + build/MacLimpeza.zip)
 set -e
 cd "$(dirname "$0")"
-VERSAO="1.0"
+VERSAO="1.1"
 APP="/Applications/Mac Limpeza.app"
 BUILD="$(pwd)/build/Mac Limpeza.app"
 
 rm -rf build && mkdir -p "$BUILD/Contents/MacOS" "$BUILD/Contents/Resources"
 echo "Compilando (pode levar 1-2 minutos)..."
-swiftc -O -parse-as-library -swift-version 5 \
-  -target "$(uname -m)-apple-macos13.0" \
-  -o "$BUILD/Contents/MacOS/MacLimpeza" MacLimpeza.swift
+# Universal: roda em Macs Intel e Apple Silicon (M1, M2, M3...)
+TMPBIN=$(mktemp -d)
+for ARQ in x86_64 arm64; do
+  echo "  - $ARQ"
+  swiftc -O -parse-as-library -swift-version 5 \
+    -target "$ARQ-apple-macos13.0" \
+    -o "$TMPBIN/MacLimpeza-$ARQ" MacLimpeza.swift
+done
+lipo -create "$TMPBIN/MacLimpeza-x86_64" "$TMPBIN/MacLimpeza-arm64" -output "$BUILD/Contents/MacOS/MacLimpeza"
+rm -rf "$TMPBIN"
 
 cat > "$BUILD/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
